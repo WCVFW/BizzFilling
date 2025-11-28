@@ -1,10 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ComplianceSection from "../pages/ComplianceSection";
 import WhyChooseSection from "../pages/WhyChooseSection"
 
 // Import all header and hero images
 // import headerShape2 from "../assets1/img/header-shape-2.svg";
+import whyChooseBg from "../assets1/img/whychoose-bg-1.svg";
+import dashboard2 from "../assets1/img/dashboard-2.jpg";
+import customersGroup from "../assets1/img/customers-group.png";
 import logo from "../assets1/img/logo.svg";
 import star1 from "../assets1/img/icons/star-1.svg";
 import heroShape1 from "../assets1/img/hero-shape-1.svg";
@@ -44,6 +47,9 @@ import springShape from "../assets1/img/spring-shape.png";
 
 // Import process section images
 import humanImg1 from "../assets1/img/human-1.png";
+import howitwork1 from "../assets1/img/howitwork1.png";
+import howitwork2 from "../assets1/img/howitwork2.png";
+
 import vector7 from "../assets1/img/vector-7.svg";
 import homeIcon from "../assets1/img/icons/home.svg";
 import productsIcon from "../assets1/img/icons/products.svg";
@@ -100,6 +106,20 @@ import borderShape from "../assets1/img/border-shape.png";
 
 export default function Home() {
   // Preloader logic removed - handled globally in App.jsx
+
+  // Custom Slider Logic
+  const slideImages = [howitwork1, howitwork2];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) =>
+        prevIndex === slideImages.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 5000); // 3000ms = 3 seconds
+
+    return () => clearInterval(interval); // Cleanup on unmount
+  }, [slideImages.length]);
 
   return (
     <>
@@ -316,7 +336,7 @@ export default function Home() {
             </div>
 
             <div className="cs_vector_shape_1 absolute">
-              <img src={dnaShape} alt="Shape" />
+              {/* <img src={dnaShape} alt="Shape" /> */}
             </div>
           </div>
         </div>
@@ -475,7 +495,7 @@ export default function Home() {
           </div>
 
           {/* Decorative Shapes: Retained from your input, adjusted classes */}
-          <img src={shape3d} alt="Vector shape" className="cs_feature_shape_1 position-absolute top-10 left-[-10%] w-20 sm:w-28 opacity-80 pointer-events-none" />
+          {/* <img src={shape3d} alt="Vector shape" className="cs_feature_shape_1 position-absolute top-10 left-[-10%] w-20 sm:w-28 opacity-80 pointer-events-none" /> */}
           <img src={springShape} alt="Spring shape" className="cs_feature_shape_2 position-absolute bottom-10 right-0 w-20 sm:w-24 opacity-80 pointer-events-none" />
 
         </div>
@@ -498,10 +518,20 @@ export default function Home() {
                   <h2 className="cs_section_title cs_fs_48 cs_semibold wow fadeInUp">Let's Utilize Optimum In Three Easy Actions.</h2>
                   <p className="cs_card_desc cs_mb_22">All the generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.</p>
                 </div>
-
-                <div className="cs_process_thumbnail z-1">
-                  {/* Note: In JSX, string paths like "assets/img/human-1.png" should be replaced with imported variables like {humanImg1} */}
-                  <img src={humanImg1} alt="Human image" />
+                <div className="cs_process_thumbnail z-1 relative w-3/4 mx-auto">
+                  {slideImages.map((image, index) => (
+                    <img
+                      key={index}
+                      src={image}
+                      alt={`Slide ${index}`}
+                      // Logic: The active image sets the height (relative).
+                      // Inactive images sit on top (absolute) and are transparent.
+                      className={`transition-opacity duration-700 ease-in-out max-h-[400px] object-contain mx-auto ${index === currentIndex
+                        ? "opacity-100 relative z-10"
+                        : "opacity-0 absolute top-0 left-0 z-0"
+                        }`}
+                    />
+                  ))}
                 </div>
 
                 <div className="cs_vector_shape position-absolute bottom-0 start-0">
@@ -509,7 +539,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-
             {/* Left Column (Steps/Iconboxes - Order 1 on large screens) */}
             <div className="col-lg-6 order-lg-1">
               <div className="cs_iconbox_wrapper_2">
@@ -560,7 +589,7 @@ export default function Home() {
             <div className="row cs_gap_y_50 position-relative z-1">
               <div className="col-lg-6">
                 <div className="cs_card_thumbnail position-relative">
-                  <img src={dashboardImg} alt="Dashboard image" />
+                  <img src={dashboardImg} alt="Dashboard image" className="w-3/4 mx-auto" />
                 </div>
               </div>
               <div className="col-lg-6">
@@ -597,14 +626,17 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="cs_star_shape_5 position-absolute">
+            {/* <div className="cs_star_shape_5 position-absolute">
               <img src={shape3d2} alt="Vector shape" />
-            </div>
+            </div> */}
           </div>
           <div className="cs_height_120 cs_height_lg_80"></div>
         </div>
       </section>
-      <section className="cs_bg_filed position-relative" data-src="assets1/img/whychoose-bg-1.svg">
+      <section
+        className="cs_bg_filed position-relative bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${whyChooseBg})` }}
+      >
         <div className="cs_height_120 cs_height_lg_80"></div>
         <div className="container">
           <div className="cs_card cs_style_1 cs_type_4">
@@ -653,6 +685,57 @@ export default function Home() {
           </div>
           <div className="cs_height_0 cs_height_lg_80"></div>
         </div>
+      </section>
+      <section className="position-relative">
+        <div className="cs_height_120 cs_height_lg_80"></div>
+        <div className="container">
+          <div className="cs_card cs_style_2 position-relative z-1">
+            <div className="row cs_gap_y_40">
+              <div className="col-lg-6 order-lg-2">
+                <div className="cs_card_thumbnail">
+                  <img src={dashboard2} alt="Dashboard image" />
+                </div>
+              </div>
+              <div className="col-lg-6 order-lg-1">
+                <div className="cs_card_content">
+                  <div className="cs_section_heading cs_style_1 cs_mb_34">
+                    <div className="cs_section_subtitle cs_fs_18 cs_heading_color cs_mb_22">
+                      <img src={star1} alt="Star icon" />
+                      <span>Appreciation feature</span>
+                      <img src={star1} alt="Star icon" />
+                    </div>
+                    <h2 className="cs_section_title cs_fs_48 cs_semibold wow fadeInUp">Our Priority CRM Options</h2>
+                    <p className="mb-0">CRM management is comprehensive contact management, allowing businesses to centralize and organize customer information for easy access.</p>
+                  </div>
+                  <div className="cs_service_item cs_radius_15 cs_gray_bg_2 cs_mb_24 cs_active">
+                    <h3 className="cs_service_title cs_fs_24 cs_semibold cs_mb_8">Sales Force Automation</h3>
+                    <p className="mb-0">CRM management is comprehensive contact management, allowing businesses to centralize and organize customer information for allowing businesses to centralize and organize easy access.</p>
+                  </div>
+                  <div className="cs_service_item cs_radius_15 cs_mb_48">
+                    <h3 className="cs_service_title cs_fs_24 cs_semibold cs_mb_8">Lead Management</h3>
+                    <p className="mb-0">CRM management is comprehensive contact management, allowing businesses to centralize and organize customer information for allowing businesses to centralize and organize easy access.</p>
+                  </div>
+                  <div className="cs_btns_group">
+                    <a href="contact.html" aria-label="Get started button" className="cs_btn cs_style_1 cs_bg_1 cs_fs_14 cs_bold cs_white_color text-uppercase">
+                      <span>Get Started Free</span>
+                      <span className="cs_btn_icon"><i className="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <div className="cs_client_info_wrapper">
+                      <img src={customersGroup} alt="Customers image" />
+                      <div>
+                        <h3 className="cs_fs_30 cs_semibold mb-0">3.5k <span>+</span></h3>
+                        <p className="cs_heading_color mb-0">Active Customer</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="cs_vector_shape_6 position-absolute"></div>
+          <div className="cs_vector_shape_7 position-absolute"></div>
+        </div>
+        <div className="cs_height_120 cs_height_lg_80"></div>
       </section>
       <div className="cs_counter cs_style_1 cs_type_1 cs_accent_bg" data-src="assets1/img/counter-bg-2.svg">
         <div className="container">
